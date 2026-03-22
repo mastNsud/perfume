@@ -1,0 +1,46 @@
+{
+  "kind": "collectionType",
+  "collectionName": "orders",
+  "info": {
+    "singularName": "order",
+    "pluralName": "orders",
+    "displayName": "Order"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "Customer_Name": {
+      "type": "string",
+      "required": true
+    },
+    "WhatsApp_No": {
+      "type": "string",
+      "required": true
+    },
+    "Amount": {
+      "type": "decimal",
+      "required": true
+    },
+    "Status": {
+      "type": "enumeration",
+      "enum": [
+        "Pending",
+        "Paid",
+        "Failed",
+        "Shipped",
+        "Delivered"
+      ],
+      "default": "Pending"
+    },
+    "Razorpay_Order_ID": {
+      "type": "string"
+    },
+    "Products_Ordered": {
+      "type": "relation",
+      "relation": "manyWay",
+      "target": "api::product.product"
+    }
+  }
+}
